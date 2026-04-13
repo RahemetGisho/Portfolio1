@@ -6,18 +6,22 @@ import { ResumeSection } from "@/components/resume-section"
 import { ContactSection } from "@/components/contact-section"
 import { Chatbot } from "@/components/chatbot"
 import { Footer } from "@/components/footer"
+import { AnimatedBackground } from "@/components/animated-background"
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <ProjectsSection />
-      <ResumeSection />
-      <ContactSection />
-      <Footer />
-      <Chatbot />
-    </main>
+    <>
+      <AnimatedBackground />
+      <main className="min-h-screen relative">
+        <Navbar />
+        <HeroSection />
+        <AboutSection />
+        <ProjectsSection />
+        <ResumeSection />
+        <ContactSection />
+        <Footer />
+        <Chatbot />
+      </main>
+    </>
   )
 }
