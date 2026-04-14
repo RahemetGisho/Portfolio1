@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useEffect, useState, useRef } from "react"
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion"
-import { Badge } from "@/components/ui/badge"
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
 
 const skills = [
   { name: "React", category: "frontend", level: 95 },
@@ -20,7 +20,7 @@ const skills = [
   { name: "Git", category: "tools", level: 90 },
   { name: "Docker", category: "tools", level: 75 },
   { name: "AWS", category: "tools", level: 70 },
-]
+];
 
 const categoryColors: Record<string, string> = {
   frontend: "from-cyan-500 to-blue-500",
@@ -28,37 +28,50 @@ const categoryColors: Record<string, string> = {
   database: "from-orange-500 to-amber-500",
   ai: "from-purple-500 to-pink-500",
   tools: "from-gray-500 to-slate-500",
-}
+};
 
-function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const motionValue = useMotionValue(0)
-  const springValue = useSpring(motionValue, { damping: 50, stiffness: 100 })
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [displayValue, setDisplayValue] = useState(0)
+function AnimatedCounter({
+  value,
+  suffix = "",
+}: {
+  value: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, { damping: 50, stiffness: 100 });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
     if (isInView) {
-      motionValue.set(value)
+      motionValue.set(value);
     }
-  }, [isInView, value, motionValue])
+  }, [isInView, value, motionValue]);
 
   useEffect(() => {
     const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.round(latest))
-    })
-    return unsubscribe
-  }, [springValue])
+      setDisplayValue(Math.round(latest));
+    });
+    return unsubscribe;
+  }, [springValue]);
 
   return (
     <span ref={ref}>
-      {displayValue}{suffix}
+      {displayValue}
+      {suffix}
     </span>
-  )
+  );
 }
 
-function SkillBadge({ skill, index }: { skill: typeof skills[0]; index: number }) {
-  const [isHovered, setIsHovered] = useState(false)
+function SkillBadge({
+  skill,
+  index,
+}: {
+  skill: (typeof skills)[0];
+  index: number;
+}) {
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <motion.div
@@ -78,9 +91,9 @@ function SkillBadge({ skill, index }: { skill: typeof skills[0]; index: number }
           {skill.name}
           <motion.span
             initial={{ width: 0, opacity: 0 }}
-            animate={{ 
-              width: isHovered ? 40 : 0, 
-              opacity: isHovered ? 1 : 0 
+            animate={{
+              width: isHovered ? 40 : 0,
+              opacity: isHovered ? 1 : 0,
             }}
             className="h-1.5 rounded-full overflow-hidden bg-muted"
           >
@@ -93,16 +106,24 @@ function SkillBadge({ skill, index }: { skill: typeof skills[0]; index: number }
           </motion.span>
         </span>
       </Badge>
-      
+
       {/* Glow effect on hover */}
       <motion.div
         className={`absolute -inset-1 rounded-lg bg-gradient-to-r ${categoryColors[skill.category]} opacity-0 blur-md group-hover:opacity-20 transition-opacity -z-10`}
       />
     </motion.div>
-  )
+  );
 }
 
-function StatCard({ value, label, suffix = "+" }: { value: number; label: string; suffix?: string }) {
+function StatCard({
+  value,
+  label,
+  suffix = "+",
+}: {
+  value: number;
+  label: string;
+  suffix?: string;
+}) {
   return (
     <motion.div
       className="relative group"
@@ -115,11 +136,11 @@ function StatCard({ value, label, suffix = "+" }: { value: number; label: string
         </p>
         <p className="text-sm text-muted-foreground mt-2">{label}</p>
       </div>
-      
+
       {/* Subtle glow */}
       <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-primary/20 to-accent/20 opacity-0 group-hover:opacity-100 blur transition-opacity -z-10" />
     </motion.div>
-  )
+  );
 }
 
 const containerVariants = {
@@ -130,7 +151,7 @@ const containerVariants = {
       staggerChildren: 0.1,
     },
   },
-}
+};
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -142,7 +163,7 @@ const itemVariants = {
       ease: "easeOut",
     },
   },
-}
+};
 
 export function AboutSection() {
   return (
@@ -150,7 +171,7 @@ export function AboutSection() {
       {/* Decorative elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-      
+
       <div className="max-w-6xl mx-auto relative">
         <motion.div
           initial="hidden"
@@ -162,7 +183,7 @@ export function AboutSection() {
           {/* Left Content */}
           <div className="space-y-8">
             <motion.div variants={itemVariants} className="space-y-4">
-              <motion.span 
+              <motion.span
                 className="inline-block text-primary font-medium uppercase tracking-wider text-sm px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20"
                 whileHover={{ scale: 1.05 }}
               >
@@ -178,28 +199,28 @@ export function AboutSection() {
 
             <motion.div variants={itemVariants} className="space-y-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I&apos;m a <span className="text-foreground font-medium">4th-year Computer Science student</span> passionate 
-                about building accessible, pixel-perfect digital experiences that blend thoughtful design with robust engineering.
+                I&apos;m a{" "}
+                <span className="text-foreground font-medium">
+                  Software Engineer
+                </span>{" "}
+                focused on building scalable, user-centered web applications. I
+                specialize in modern frontend and backend technologies, with a
+                strong interest in AI and Machine Learning.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                My journey in tech started with curiosity about how things work on the web. Today, I specialize in 
-                <span className="text-foreground font-medium"> full-stack development</span> while actively exploring the 
-                fascinating world of <span className="text-foreground font-medium">Artificial Intelligence</span> and Machine Learning.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                When I&apos;m not coding, you&apos;ll find me exploring new technologies, contributing to open-source projects, 
-                or diving deep into research papers on AI advancements.
+                I aim to create solutions that are both technically robust and
+                practically impactful, with an emphasis on performance,
+                usability, clean code, and well-structured architecture.
               </p>
             </motion.div>
-            
+
             {/* Stats */}
             <motion.div
               variants={itemVariants}
               className="grid grid-cols-3 gap-4 pt-4"
             >
-              <StatCard value={15} label="Projects" />
-              <StatCard value={3} label="Years Coding" />
-              <StatCard value={5} label="Certifications" />
+              <StatCard value={10} label="Projects" />
+              <StatCard value={2} label="Years Coding" />
             </motion.div>
           </div>
 
@@ -222,15 +243,21 @@ export function AboutSection() {
                 <SkillBadge key={skill.name} skill={skill} index={index} />
               ))}
             </motion.div>
-            
+
             {/* Skill categories legend */}
             <motion.div variants={itemVariants} className="pt-8">
-              <p className="text-sm text-muted-foreground mb-4">Skill Categories</p>
+              <p className="text-sm text-muted-foreground mb-4">
+                Skill Categories
+              </p>
               <div className="flex flex-wrap gap-4">
                 {Object.entries(categoryColors).map(([category, gradient]) => (
                   <div key={category} className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${gradient}`} />
-                    <span className="text-sm text-muted-foreground capitalize">{category}</span>
+                    <div
+                      className={`w-3 h-3 rounded-full bg-gradient-to-r ${gradient}`}
+                    />
+                    <span className="text-sm text-muted-foreground capitalize">
+                      {category}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -239,5 +266,5 @@ export function AboutSection() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

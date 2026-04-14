@@ -1,34 +1,38 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Github, Linkedin, Twitter, Mail, Heart, ArrowUp } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { motion } from "framer-motion";
+import { Github, Linkedin, Twitter, Mail, Heart, ArrowUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "https://github.com" },
-  { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com" },
+  {
+    name: "LinkedIn",
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/rahemet-gisho-15a081300?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+  },
   { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
-  { name: "Email", icon: Mail, href: "mailto:hello@example.com" },
-]
+  { name: "Email", icon: Mail, href: "mailto:gishorahemeth@gmail.com" },
+];
 
 const navLinks = [
   { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
   { name: "Resume", href: "#resume" },
   { name: "Contact", href: "#contact" },
-]
+];
 
 export function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
+    const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }
+  };
 
   return (
     <footer className="relative border-t border-border/50 bg-card/30 backdrop-blur-sm">
@@ -54,7 +58,7 @@ export function Footer() {
               {"<Dev />"}
             </button>
             <p className="text-muted-foreground leading-relaxed max-w-xs">
-              Full Stack Developer passionate about creating beautiful, 
+              Full Stack Developer passionate about creating beautiful,
               functional, and user-centered digital experiences.
             </p>
           </motion.div>
@@ -117,11 +121,12 @@ export function Footer() {
           className="pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4"
         >
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            Built with <Heart className="h-4 w-4 text-red-500 fill-red-500" /> using Next.js & Tailwind
+            Built with <Heart className="h-4 w-4 text-red-500 fill-red-500" />{" "}
+            using Next.js & Tailwind
           </p>
-          
+
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Your Name. All rights reserved.
+            © {new Date().getFullYear()} Rahemet. All rights reserved.
           </p>
 
           <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
@@ -138,5 +143,5 @@ export function Footer() {
         </motion.div>
       </div>
     </footer>
-  )
+  );
 }

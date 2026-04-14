@@ -1,35 +1,68 @@
-# My-portfolio-website
+# Personal Portfolio Website
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+A modern, responsive personal portfolio website built to showcase my skills, projects, and professional experience.
 
-## Built with v0
+## About
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+This portfolio highlights my background in Software Engineering, focusing on full-stack development and AI-related work. It includes my education, experience, and selected projects in an interactive and visually appealing format.
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_g0OJtkslBE95xRDvBcipotpbiHzj)
+## Tech Stack
+
+- Frontend: React.js, Next.js
+- Styling: Tailwind CSS, Framer Motion
+- UI Components: shadcn/ui, Lucide Icons
+- Backend (optional features): Node.js
+- Deployment: Vercel / GitHub
+
+## Features
+
+- Responsive and modern UI design
+- Animated sections using Framer Motion
+- Education & Experience timeline
+- Downloadable resume
+- Clean and reusable component structure
+
+## Project Structure
+
+/components
+/sections
+/public
+/styles
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
 
-```bash
+git clone https://github.com/RahemetGisho/My_Portfolio_web
+
+### 2. Install dependencies
+
+npm install
+
+### 3. Run the development server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Open in browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-## Learn More
+## Build for production
 
-To learn more, take a look at the following resources:
+npm run build
+npm start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+## Deployment
 
-<a href="https://v0.app/chat/api/kiro/clone/RahemetGisho/My-portfolio-website" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+You can deploy easily using:
+
+- Vercel (recommended)
+- Netlify
+
+## License
+
+This project is open-source and available under the MIT License.
+
+## Contact
+
+Feel free to reach out for collaboration or opportunities.

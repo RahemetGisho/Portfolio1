@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import { useState, useRef, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Message {
-  id: number
-  text: string
-  sender: "user" | "bot"
-  timestamp: Date
+  id: number;
+  text: string;
+  sender: "user" | "bot";
+  timestamp: Date;
 }
 
 const botResponses: Record<string, string> = {
@@ -28,116 +28,113 @@ const botResponses: Record<string, string> = {
   hire: "I'm open to new opportunities! Feel free to reach out through the contact form or email me directly.",
   default:
     "Thanks for your message! I can help you learn about my projects, skills, experience, or how to contact me. What would you like to know?",
-}
+};
 
 function getBotResponse(message: string): string {
-  const lowerMessage = message.toLowerCase()
+  const lowerMessage = message.toLowerCase();
 
   if (lowerMessage.includes("hello") || lowerMessage.includes("hey")) {
-    return botResponses.hello
+    return botResponses.hello;
   }
   if (lowerMessage.includes("hi")) {
-    return botResponses.hi
+    return botResponses.hi;
   }
   if (lowerMessage.includes("project")) {
-    return botResponses.projects
+    return botResponses.projects;
   }
   if (
     lowerMessage.includes("skill") ||
     lowerMessage.includes("tech") ||
     lowerMessage.includes("stack")
   ) {
-    return botResponses.skills
+    return botResponses.skills;
   }
   if (lowerMessage.includes("contact") || lowerMessage.includes("reach")) {
-    return botResponses.contact
+    return botResponses.contact;
   }
   if (
     lowerMessage.includes("experience") ||
     lowerMessage.includes("work") ||
     lowerMessage.includes("background")
   ) {
-    return botResponses.experience
+    return botResponses.experience;
   }
   if (
     lowerMessage.includes("hire") ||
     lowerMessage.includes("job") ||
     lowerMessage.includes("opportunity")
   ) {
-    return botResponses.hire
+    return botResponses.hire;
   }
 
-  return botResponses.default
+  return botResponses.default;
 }
 
-const quickReplies = [
-  "Projects",
-  "Skills",
-  "Contact",
-  "Hire me",
-]
+const quickReplies = ["Projects", "Skills", "Contact", "Hire me"];
 
 export function Chatbot() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Hi! I'm a virtual assistant. Ask me about my projects, skills, or how to get in touch!",
+      text: "Hi! I'm Kulle. Ask me about my projects, skills, or how to get in touch!",
       sender: "bot",
       timestamp: new Date(),
     },
-  ])
-  const [input, setInput] = useState("")
-  const [isTyping, setIsTyping] = useState(false)
-  const scrollAreaRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  ]);
+  const [input, setInput] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
-      inputRef.current.focus()
+      inputRef.current.focus();
     }
-  }, [isOpen])
+  }, [isOpen]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight
+      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
     }
-  }, [messages])
+  }, [messages]);
 
   const handleSend = async (text?: string) => {
-    const messageText = text || input.trim()
-    if (!messageText) return
+    const messageText = text || input.trim();
+    if (!messageText) return;
 
     const userMessage: Message = {
       id: Date.now(),
       text: messageText,
       sender: "user",
       timestamp: new Date(),
-    }
+    };
 
-    setMessages((prev) => [...prev, userMessage])
-    setInput("")
-    setIsTyping(true)
+    setMessages((prev) => [...prev, userMessage]);
+    setInput("");
+    setIsTyping(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 800 + Math.random() * 500))
+    await new Promise((resolve) =>
+      setTimeout(resolve, 800 + Math.random() * 500),
+    );
 
     const botResponse: Message = {
       id: Date.now() + 1,
       text: getBotResponse(messageText),
       sender: "bot",
       timestamp: new Date(),
-    }
+    };
 
-    setIsTyping(false)
-    setMessages((prev) => [...prev, botResponse])
-  }
+    setIsTyping(false);
+    setMessages((prev) => [...prev, botResponse]);
+  };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSend()
+      e.preventDefault();
+      handleSend();
     }
-  }
+  };
 
   return (
     <>
@@ -154,11 +151,16 @@ export function Chatbot() {
             <motion.div
               className="absolute inset-0 rounded-full bg-primary/20"
               animate={{ scale: [1, 1.8, 1.8], opacity: [0.3, 0, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatDelay: 1, delay: 0.3 }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                repeatDelay: 1,
+                delay: 0.3,
+              }}
             />
           </>
         )}
-        
+
         <motion.button
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -210,9 +212,9 @@ export function Chatbot() {
               {/* Decorative circles */}
               <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full" />
               <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-white/10 rounded-full" />
-              
+
               <div className="relative flex items-center gap-4">
-                <motion.div 
+                <motion.div
                   className="p-3 rounded-xl bg-white/20 backdrop-blur-sm"
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
@@ -220,10 +222,14 @@ export function Chatbot() {
                   <Sparkles className="h-6 w-6 text-white" />
                 </motion.div>
                 <div>
-                  <h3 className="font-bold text-white text-lg">Portfolio Assistant</h3>
+                  <h3 className="font-bold text-white text-lg">
+                    Portfolio Assistant
+                  </h3>
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    <p className="text-sm text-white/80">Online - Ask me anything!</p>
+                    <p className="text-sm text-white/80">
+                      Online - Ask me anything!
+                    </p>
                   </div>
                 </div>
               </div>
@@ -237,7 +243,9 @@ export function Chatbot() {
                     key={message.id}
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: index === messages.length - 1 ? 0 : 0 }}
+                    transition={{
+                      delay: index === messages.length - 1 ? 0 : 0,
+                    }}
                     className={`flex gap-3 ${
                       message.sender === "user" ? "flex-row-reverse" : ""
                     }`}
@@ -264,15 +272,22 @@ export function Chatbot() {
                       }`}
                     >
                       <p className="text-sm leading-relaxed">{message.text}</p>
-                      <p className={`text-xs mt-2 ${
-                        message.sender === "user" ? "text-white/60" : "text-muted-foreground"
-                      }`}>
-                        {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      <p
+                        className={`text-xs mt-2 ${
+                          message.sender === "user"
+                            ? "text-white/60"
+                            : "text-muted-foreground"
+                        }`}
+                      >
+                        {message.timestamp.toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
                       </p>
                     </div>
                   </motion.div>
                 ))}
-                
+
                 {isTyping && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
@@ -306,7 +321,9 @@ export function Chatbot() {
             {/* Quick Replies */}
             {messages.length <= 2 && !isTyping && (
               <div className="px-4 pb-2">
-                <p className="text-xs text-muted-foreground mb-2">Quick replies</p>
+                <p className="text-xs text-muted-foreground mb-2">
+                  Quick replies
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {quickReplies.map((reply) => (
                     <motion.button
@@ -334,7 +351,10 @@ export function Chatbot() {
                   placeholder="Type your message..."
                   className="flex-1 bg-muted/50 border-0 focus-visible:ring-1 focus-visible:ring-primary"
                 />
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
                   <Button
                     size="icon"
                     onClick={() => handleSend()}
@@ -351,5 +371,5 @@ export function Chatbot() {
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }

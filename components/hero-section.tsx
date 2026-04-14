@@ -1,36 +1,39 @@
-"use client"
+"use client";
 
-import { useEffect, useState, useRef } from "react"
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion"
-import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 function TypewriterText({ words }: { words: string[] }) {
-  const [currentWordIndex, setCurrentWordIndex] = useState(0)
-  const [currentText, setCurrentText] = useState("")
-  const [isDeleting, setIsDeleting] = useState(false)
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const word = words[currentWordIndex]
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        if (currentText.length < word.length) {
-          setCurrentText(word.slice(0, currentText.length + 1))
+    const word = words[currentWordIndex];
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (currentText.length < word.length) {
+            setCurrentText(word.slice(0, currentText.length + 1));
+          } else {
+            setTimeout(() => setIsDeleting(true), 2000);
+          }
         } else {
-          setTimeout(() => setIsDeleting(true), 2000)
+          if (currentText.length > 0) {
+            setCurrentText(currentText.slice(0, -1));
+          } else {
+            setIsDeleting(false);
+            setCurrentWordIndex((prev) => (prev + 1) % words.length);
+          }
         }
-      } else {
-        if (currentText.length > 0) {
-          setCurrentText(currentText.slice(0, -1))
-        } else {
-          setIsDeleting(false)
-          setCurrentWordIndex((prev) => (prev + 1) % words.length)
-        }
-      }
-    }, isDeleting ? 50 : 100)
+      },
+      isDeleting ? 50 : 100,
+    );
 
-    return () => clearTimeout(timeout)
-  }, [currentText, isDeleting, currentWordIndex, words])
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, currentWordIndex, words]);
 
   return (
     <span className="text-primary">
@@ -41,31 +44,35 @@ function TypewriterText({ words }: { words: string[] }) {
         className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle"
       />
     </span>
-  )
+  );
 }
 
-function MagneticButton({ children, className, ...props }: React.ComponentProps<typeof Button>) {
-  const ref = useRef<HTMLButtonElement>(null)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  
-  const springConfig = { damping: 15, stiffness: 150 }
-  const springX = useSpring(x, springConfig)
-  const springY = useSpring(y, springConfig)
+function MagneticButton({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springConfig = { damping: 15, stiffness: 150 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return
-    const rect = ref.current.getBoundingClientRect()
-    const centerX = rect.left + rect.width / 2
-    const centerY = rect.top + rect.height / 2
-    x.set((e.clientX - centerX) * 0.3)
-    y.set((e.clientY - centerY) * 0.3)
-  }
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set((e.clientX - centerX) * 0.3);
+    y.set((e.clientY - centerY) * 0.3);
+  };
 
   const handleMouseLeave = () => {
-    x.set(0)
-    y.set(0)
-  }
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.div
@@ -77,28 +84,28 @@ function MagneticButton({ children, className, ...props }: React.ComponentProps<
         {children}
       </Button>
     </motion.div>
-  )
+  );
 }
 
 function GlowingOrb() {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  
-  const rotateX = useTransform(mouseY, [-300, 300], [15, -15])
-  const rotateY = useTransform(mouseX, [-300, 300], [-15, 15])
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useTransform(mouseY, [-300, 300], [15, -15]);
+  const rotateY = useTransform(mouseX, [-300, 300], [-15, 15]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const centerX = rect.left + rect.width / 2
-    const centerY = rect.top + rect.height / 2
-    mouseX.set(e.clientX - centerX)
-    mouseY.set(e.clientY - centerY)
-  }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    mouseX.set(e.clientX - centerX);
+    mouseY.set(e.clientY - centerY);
+  };
 
   const handleMouseLeave = () => {
-    mouseX.set(0)
-    mouseY.set(0)
-  }
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   return (
     <motion.div
@@ -111,13 +118,14 @@ function GlowingOrb() {
       <motion.div
         className="absolute inset-0 rounded-full"
         style={{
-          background: "conic-gradient(from 0deg, transparent, var(--primary), transparent, var(--accent), transparent)",
+          background:
+            "conic-gradient(from 0deg, transparent, var(--primary), transparent, var(--accent), transparent)",
           opacity: 0.3,
         }}
         animate={{ rotate: 360 }}
         transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
       />
-      
+
       {/* Animated rings */}
       {[0, 1, 2].map((i) => (
         <motion.div
@@ -127,10 +135,14 @@ function GlowingOrb() {
             inset: `${i * 32}px`,
           }}
           animate={{ rotate: i % 2 === 0 ? 360 : -360 }}
-          transition={{ duration: 15 + i * 5, repeat: Infinity, ease: "linear" }}
+          transition={{
+            duration: 15 + i * 5,
+            repeat: Infinity,
+            ease: "linear",
+          }}
         />
       ))}
-      
+
       {/* Center orb with gradient */}
       <motion.div
         className="absolute inset-24 rounded-full overflow-hidden"
@@ -141,7 +153,7 @@ function GlowingOrb() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/10 to-accent/20 backdrop-blur-sm" />
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
-            animate={{ 
+            animate={{
               scale: [1, 1.1, 1],
               rotate: [0, 5, -5, 0],
             }}
@@ -152,19 +164,20 @@ function GlowingOrb() {
             </span>
           </motion.div>
         </div>
-        
+
         {/* Inner glow */}
         <motion.div
           className="absolute inset-0 rounded-full"
           style={{
-            background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
+            background:
+              "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
             opacity: 0.2,
           }}
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 3, repeat: Infinity }}
         />
       </motion.div>
-      
+
       {/* Floating particles around orb */}
       {[...Array(6)].map((_, i) => (
         <motion.div
@@ -189,10 +202,18 @@ function GlowingOrb() {
         />
       ))}
     </motion.div>
-  )
+  );
 }
 
-function SocialLink({ href, icon: Icon, label }: { href: string; icon: typeof Github; label: string }) {
+function SocialLink({
+  href,
+  icon: Icon,
+  label,
+}: {
+  href: string;
+  icon: typeof Github;
+  label: string;
+}) {
   return (
     <motion.a
       href={href}
@@ -209,16 +230,16 @@ function SocialLink({ href, icon: Icon, label }: { href: string; icon: typeof Gi
         layoutId="social-hover"
       />
     </motion.a>
-  )
+  );
 }
 
 export function HeroSection() {
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
+    const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center pt-20 pb-16 px-6 relative overflow-hidden">
@@ -239,29 +260,38 @@ export function HeroSection() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20"
               >
                 <Sparkles className="h-4 w-4 text-primary" />
-                <span className="text-sm font-medium text-primary">Available for opportunities</span>
+                <span className="text-sm font-medium text-primary">
+                  Available for opportunities
+                </span>
               </motion.div>
-              
+
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
               >
-                <span className="text-foreground text-balance block">Hi, I&apos;m</span>
+                <span className="text-foreground text-balance block">
+                  Hi, I&apos;m
+                </span>
                 <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient bg-clip-text text-transparent">
-                  Your Name
+                  Rahemet
                 </span>
               </motion.h1>
-              
+
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 className="text-2xl md:text-3xl text-muted-foreground font-light"
               >
-                <TypewriterText 
-                  words={["Full Stack Developer", "AI Enthusiast", "Problem Solver", "Creative Thinker"]} 
+                <TypewriterText
+                  words={[
+                    "Full Stack Developer",
+                    "AI Enthusiast",
+                    "Problem Solver",
+                    "Creative Thinker",
+                  ]}
                 />
               </motion.h2>
             </div>
@@ -272,10 +302,18 @@ export function HeroSection() {
               transition={{ delay: 0.5 }}
               className="text-lg text-muted-foreground max-w-lg leading-relaxed"
             >
-              I craft pixel-perfect, accessible digital experiences that blend 
-              <span className="text-foreground font-medium"> thoughtful design</span> with 
-              <span className="text-foreground font-medium"> robust engineering</span>. 
-              Passionate about AI/ML and creating innovative solutions.
+              Full Stack Developer & AI/ML Enthusiast building modern,
+              intelligent applications.I combine
+              <span className="text-foreground font-medium">
+                {" "}
+                clean design
+              </span>{" "}
+              with
+              <span className="text-foreground font-medium">
+                {" "}
+                powerful backend systems
+              </span>
+              to create seamless digital experiences.
             </motion.p>
 
             <motion.div
@@ -294,7 +332,7 @@ export function HeroSection() {
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </MagneticButton>
-              
+
               <MagneticButton
                 size="lg"
                 variant="outline"
@@ -311,9 +349,21 @@ export function HeroSection() {
               transition={{ delay: 0.7 }}
               className="flex items-center gap-3 pt-4"
             >
-              <SocialLink href="https://github.com" icon={Github} label="GitHub" />
-              <SocialLink href="https://linkedin.com" icon={Linkedin} label="LinkedIn" />
-              <SocialLink href="mailto:hello@example.com" icon={Mail} label="Email" />
+              <SocialLink
+                href="https://github.com/RahemetGisho"
+                icon={Github}
+                label="GitHub"
+              />
+              <SocialLink
+                href="https://www.linkedin.com/in/rahemet-gisho-15a081300?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                icon={Linkedin}
+                label="LinkedIn"
+              />
+              <SocialLink
+                href="mailto:kullefst@gmail.com"
+                icon={Mail}
+                label="Email"
+              />
             </motion.div>
           </motion.div>
 
@@ -328,7 +378,7 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
-      
+
       {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
@@ -349,5 +399,5 @@ export function HeroSection() {
         </motion.div>
       </motion.div>
     </section>
-  )
+  );
 }

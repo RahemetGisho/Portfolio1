@@ -1,38 +1,80 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Mail, MapPin, Send, Github, Linkedin, Twitter, CheckCircle2, Sparkles } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Mail,
+  MapPin,
+  Send,
+  Github,
+  Linkedin,
+  Twitter,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 
 const socialLinks = [
-  { name: "GitHub", icon: Github, href: "https://github.com", color: "hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900" },
-  { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com", color: "hover:bg-blue-600 hover:text-white" },
-  { name: "Twitter", icon: Twitter, href: "https://twitter.com", color: "hover:bg-sky-500 hover:text-white" },
-]
+  {
+    name: "GitHub",
+    icon: Github,
+    href: "https://github.com",
+    color:
+      "hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900",
+  },
+  {
+    name: "LinkedIn",
+    icon: Linkedin,
+    href: "https://linkedin.com",
+    color: "hover:bg-blue-600 hover:text-white",
+  },
+  {
+    name: "Twitter",
+    icon: Twitter,
+    href: "https://twitter.com",
+    color: "hover:bg-sky-500 hover:text-white",
+  },
+];
 
-function FloatingLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor: string }) {
+function FloatingLabel({
+  children,
+  htmlFor,
+}: {
+  children: React.ReactNode;
+  htmlFor: string;
+}) {
   return (
-    <FieldLabel 
+    <FieldLabel
       htmlFor={htmlFor}
       className="text-sm font-medium text-muted-foreground group-focus-within:text-primary transition-colors"
     >
       {children}
     </FieldLabel>
-  )
+  );
 }
 
-function ContactCard({ icon: Icon, title, content, href }: { 
-  icon: typeof Mail
-  title: string
-  content: string
-  href?: string
+function ContactCard({
+  icon: Icon,
+  title,
+  content,
+  href,
+}: {
+  icon: typeof Mail;
+  title: string;
+  content: string;
+  href?: string;
 }) {
-  const Wrapper = href ? motion.a : motion.div
-  const props = href ? { href, target: href.startsWith("http") ? "_blank" : undefined, rel: "noopener noreferrer" } : {}
+  const Wrapper = href ? motion.a : motion.div;
+  const props = href
+    ? {
+        href,
+        target: href.startsWith("http") ? "_blank" : undefined,
+        rel: "noopener noreferrer",
+      }
+    : {};
 
   return (
     <Wrapper
@@ -49,13 +91,11 @@ function ContactCard({ icon: Icon, title, content, href }: {
           <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">
             {title}
           </h4>
-          <p className="text-muted-foreground mt-1">
-            {content}
-          </p>
+          <p className="text-muted-foreground mt-1">{content}</p>
         </div>
       </div>
     </Wrapper>
-  )
+  );
 }
 
 export function ContactSection() {
@@ -63,27 +103,27 @@ export function ContactSection() {
     name: "",
     email: "",
     message: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const [focusedField, setFocusedField] = useState<string | null>(null)
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setFormData({ name: "", email: "", message: "" })
-    setTimeout(() => setSubmitted(false), 5000)
-  }
+    e.preventDefault();
+    setIsSubmitting(true);
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 5000);
+  };
 
   return (
     <section id="contact" className="py-32 px-6 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
-      
+
       <div className="max-w-6xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0 }}
@@ -98,7 +138,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="text-center space-y-4"
           >
-            <motion.span 
+            <motion.span
               className="inline-block text-primary font-medium uppercase tracking-wider text-sm px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20"
               whileHover={{ scale: 1.05 }}
             >
@@ -111,8 +151,8 @@ export function ContactSection() {
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Have a project in mind or want to discuss opportunities? 
-              I&apos;d love to hear from you.
+              Have a project in mind or want to discuss opportunities? I&apos;d
+              love to hear from you.
             </p>
           </motion.div>
 
@@ -127,19 +167,21 @@ export function ContactSection() {
               <ContactCard
                 icon={Mail}
                 title="Email"
-                content="hello@example.com"
+                content="gishorahemeth@gmail.com"
                 href="mailto:hello@example.com"
               />
-              
+
               <ContactCard
                 icon={MapPin}
                 title="Location"
-                content="San Francisco, CA"
+                content="Adama, ETH"
               />
 
               {/* Social Links */}
               <div className="pt-6">
-                <h4 className="font-semibold text-foreground mb-4">Connect with me</h4>
+                <h4 className="font-semibold text-foreground mb-4">
+                  Connect with me
+                </h4>
                 <div className="flex gap-3">
                   {socialLinks.map((social) => (
                     <motion.a
@@ -171,7 +213,7 @@ export function ContactSection() {
                 <div className="bg-card/80 backdrop-blur-sm rounded-2xl border border-border/50 p-8 relative overflow-hidden">
                   {/* Decorative gradient */}
                   <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                  
+
                   <AnimatePresence mode="wait">
                     {submitted ? (
                       <motion.div
@@ -193,7 +235,8 @@ export function ContactSection() {
                           Message Sent!
                         </h3>
                         <p className="text-muted-foreground">
-                          Thanks for reaching out. I&apos;ll get back to you soon.
+                          Thanks for reaching out. I&apos;ll get back to you
+                          soon.
                         </p>
                       </motion.div>
                     ) : (
@@ -207,12 +250,19 @@ export function ContactSection() {
                       >
                         <FieldGroup>
                           <Field className="group">
-                            <FloatingLabel htmlFor="name">Your Name</FloatingLabel>
+                            <FloatingLabel htmlFor="name">
+                              Your Name
+                            </FloatingLabel>
                             <Input
                               id="name"
-                              placeholder="John Doe"
+                              placeholder="name"
                               value={formData.name}
-                              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  name: e.target.value,
+                                })
+                              }
                               onFocus={() => setFocusedField("name")}
                               onBlur={() => setFocusedField(null)}
                               required
@@ -221,20 +271,29 @@ export function ContactSection() {
                             <motion.div
                               className="h-0.5 bg-gradient-to-r from-primary to-accent rounded-full"
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: focusedField === "name" ? 1 : 0 }}
+                              animate={{
+                                scaleX: focusedField === "name" ? 1 : 0,
+                              }}
                               transition={{ duration: 0.3 }}
                               style={{ originX: 0 }}
                             />
                           </Field>
 
                           <Field className="group">
-                            <FloatingLabel htmlFor="email">Email Address</FloatingLabel>
+                            <FloatingLabel htmlFor="email">
+                              Email Address
+                            </FloatingLabel>
                             <Input
                               id="email"
                               type="email"
-                              placeholder="john@example.com"
+                              placeholder="email"
                               value={formData.email}
-                              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  email: e.target.value,
+                                })
+                              }
                               onFocus={() => setFocusedField("email")}
                               onBlur={() => setFocusedField(null)}
                               required
@@ -243,20 +302,29 @@ export function ContactSection() {
                             <motion.div
                               className="h-0.5 bg-gradient-to-r from-primary to-accent rounded-full"
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: focusedField === "email" ? 1 : 0 }}
+                              animate={{
+                                scaleX: focusedField === "email" ? 1 : 0,
+                              }}
                               transition={{ duration: 0.3 }}
                               style={{ originX: 0 }}
                             />
                           </Field>
 
                           <Field className="group">
-                            <FloatingLabel htmlFor="message">Your Message</FloatingLabel>
+                            <FloatingLabel htmlFor="message">
+                              Your Message
+                            </FloatingLabel>
                             <Textarea
                               id="message"
                               placeholder="Tell me about your project or idea..."
                               rows={5}
                               value={formData.message}
-                              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  message: e.target.value,
+                                })
+                              }
                               onFocus={() => setFocusedField("message")}
                               onBlur={() => setFocusedField(null)}
                               required
@@ -265,14 +333,19 @@ export function ContactSection() {
                             <motion.div
                               className="h-0.5 bg-gradient-to-r from-primary to-accent rounded-full"
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: focusedField === "message" ? 1 : 0 }}
+                              animate={{
+                                scaleX: focusedField === "message" ? 1 : 0,
+                              }}
                               transition={{ duration: 0.3 }}
                               style={{ originX: 0 }}
                             />
                           </Field>
                         </FieldGroup>
 
-                        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                        <motion.div
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                        >
                           <Button
                             type="submit"
                             className="w-full group relative overflow-hidden"
@@ -284,7 +357,11 @@ export function ContactSection() {
                                 <>
                                   <motion.div
                                     animate={{ rotate: 360 }}
-                                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                                    transition={{
+                                      duration: 1,
+                                      repeat: Infinity,
+                                      ease: "linear",
+                                    }}
                                     className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full mr-2"
                                   />
                                   Sending...
@@ -309,5 +386,5 @@ export function ContactSection() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
